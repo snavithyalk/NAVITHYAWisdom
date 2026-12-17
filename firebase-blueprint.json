@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Registered Navithya Nanasala LMS student profile, PII, academic mastery, and subscription state.",
+      "type": "object",
+      "properties": {
+        "refNo": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "dob": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "nationality": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "contact": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "password": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "relationship": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "parentContact": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "emergency": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "school": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "gradDate": { "type": "string", "maxLength": 64 },
+        "hearAbout": { "type": "string", "maxLength": 200 },
+        "interest": { "type": "string", "maxLength": 400 },
+        "photo": { "type": "string", "maxLength": 500000 },
+        "signature": { "type": "string", "maxLength": 200000 },
+        "freeUsed": { "type": "number" },
+        "freeScore": { "type": "number" },
+        "paidCount": { "type": "number" },
+        "paidScore": { "type": "number" },
+        "finalMcqScore": { "type": "number" },
+        "finalSubmitted": { "type": "boolean" },
+        "seenIds": { "type": "array" },
+        "seenTexts": { "type": "array" },
+        "completedSubjects": { "type": "array" },
+        "unlockedGrades": { "type": "array" },
+        "completedGrades": { "type": "array" },
+        "gradeSubjectMastery": { "type": "object" },
+        "currentQuizWrong": { "type": "array" },
+        "lastQuizWrong": { "type": "array" },
+        "lastQuizSummary": { "type": "object" },
+        "finalWrongReview": { "type": "array" },
+        "schoolPaperSubmitted": { "type": "boolean" },
+        "schoolPaperScore": { "type": "number" },
+        "schoolPaperAnswers": { "type": "object" },
+        "lastCompletedSubjectKey": { "type": "string", "maxLength": 40 },
+        "schoolPapersBySubject": { "type": "object" },
+        "nextSubjectReadyAt": { "type": "number" },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "approved"] },
+        "lockedSubject": { "type": "object" },
+        "lastStoppedSubject": { "type": "string", "maxLength": 120 },
+        "subjectStats": { "type": "object" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "refNo",
+        "fullName",
+        "dob",
+        "gender",
+        "nationality",
+        "contact",
+        "password",
+        "parentName",
+        "relationship",
+        "parentContact",
+        "emergency",
+        "school",
+        "grade",
+        "photo",
+        "signature",
+        "freeUsed",
+        "freeScore",
+        "paidCount",
+        "paidScore",
+        "finalMcqScore",
+        "finalSubmitted",
+        "seenIds",
+        "subscriptionStatus",
+        "lastStoppedSubject",
+        "subjectStats",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentRank": {
+      "title": "StudentRank",
+      "description": "Public non-PII student leaderboard summary split from Student PII records.",
+      "type": "object",
+      "properties": {
+        "refNo": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "freeScore": { "type": "number" },
+        "paidScore": { "type": "number" },
+        "finalMcqScore": { "type": "number" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "refNo",
+        "fullName",
+        "grade",
+        "freeScore",
+        "paidScore",
+        "finalMcqScore",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Student bank deposit payment slip submitted for admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentRef": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "parentName": { "type": "string", "maxLength": 200 },
+        "pkg": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "slipImg": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "studentRef",
+        "studentName",
+        "parentName",
+        "pkg",
+        "note",
+        "slipImg",
+        "date",
+        "status",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Sri Lankan subject teacher directory entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "province": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "qual": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contact": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "rating": { "type": "number" },
+        "isBest": { "type": "boolean" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "subject",
+        "district",
+        "province",
+        "qual",
+        "contact",
+        "rating",
+        "isBest",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Verified administrator role document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Health probe document for Firestore connection validation at boot.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      },
+      "required": ["ok"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Owner- and admin-scoped student profiles, PII, and learning progress."
+    },
+    "/studentRanks/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRank" },
+      "description": "Non-PII public leaderboard entries atomically paired with student profiles."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment slips submitted by owners and approved/rejected exclusively by admins."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Sri Lankan Teachers Directory managed by admins and readable by signed-in users."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role assignment documents."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionTest" },
+      "description": "Read-only connection check document for boot probe."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NAVITHYA NANASALA | නවිත්‍යා නැනසල",
+  "description": "Smart MCQ Learning Portal, On-Screen Reading, Student Ranks, Sri Lankan Teachers Directory & Cloud Sync for Grades 0-11 in Galle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
